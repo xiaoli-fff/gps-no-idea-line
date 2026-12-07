@@ -103,10 +103,21 @@ function checkByteLength(text: string, expectedBytes: number): void {
   }
 }
 
+// Pin the exact character count too: the gate allows 1–200, but this
+// entry is one fixed line, so any accidental edit that changes its
+// length must fail loudly instead of shipping a different joke.
+function checkCharCount(text: string, expectedChars: number): void {
+  const chars = [...text].length;
+  if (chars !== expectedChars) {
+    throw new Error(`entry must be ${expectedChars} characters, got ${chars}`);
+  }
+}
+
 checkLength(LINE);
 checkNotBlank(LINE);
 checkSingleLine(LINE);
 checkByteLength(LINE, 112);
+checkCharCount(LINE, 110);
 
 const chars = [...LINE].length;
 
